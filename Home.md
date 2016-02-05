@@ -46,7 +46,7 @@ public class MainFragment extends $Fragment {
 }
 ```
 
-## Special cases
+## Special case
 
 If, for some reason, you don't want to make your Activity inherit from `$Activity` (for example, is it's already inheriting something else), no problem ! Just re-implement the `$` methods yourself :
 ```java
