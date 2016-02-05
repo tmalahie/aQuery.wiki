@@ -46,6 +46,25 @@ public class MainFragment extends $Fragment {
 }
 ```
 
+And from outside of an Activity ? Just pass the `$Activity` reference as a parameter of the function, and call `$` method of the reference :
+```java
+public class MyExternalClass {
+    public void someFunction($Activity activity) {
+        AQuery aq = activity.$("#my_id");
+        // ...
+    }
+}
+```
+```java
+public class MyActivity extends $Activity {
+    public void doStuff() {
+        MyExternalClass m;
+        // ...
+        m.someFunction(this);
+    }
+}
+```
+
 ## Special case
 
 If, for some reason, you don't want to make your Activity inherit from `$Activity` (for example, is it's already inheriting something else), no problem ! Just re-implement the `$` methods yourself :
@@ -59,45 +78,45 @@ import android.view.ViewGroup;
 import java.util.List;
 
 public class MainActivity extends Activity {
-    private $Constructors aqFactory = new $Constructors(this);
+    private final $Constructors aqFactory = new $Constructors(this);
 
-    protected static class $ extends $Utils {
+    public static class $ extends $Utils {
         public $(Activity ctx) {
             super(ctx);
         }
     }
 
-    protected $ $ = new $(this);
+    public final $ $ = new $(this);
 
-    protected AQuery $() {
+    public AQuery $() {
         return aqFactory.$();
     }
-    protected AQuery $(AQuery q) {
+    public AQuery $(AQuery q) {
         return q;
     }
 
-    protected AQuery $(String selector) {
+    public AQuery $(String selector) {
         return aqFactory.$(selector);
     }
-    protected AQuery $(Runnable r) {
+    public AQuery $(Runnable r) {
         return aqFactory.$(r);
     }
-    protected AQuery $(View element) {
+    public AQuery $(View element) {
         return aqFactory.$(element);
     }
-    protected AQuery $(List<View> views) {
+    public AQuery $(List<View> views) {
         return aqFactory.$(views);
     }
-    protected AQuery $(String xml, AQuery parent) {
+    public AQuery $(String xml, AQuery parent) {
         return aqFactory.$(xml, parent);
     }
-    protected AQuery $(String xml, View parent) {
+    public AQuery $(String xml, View parent) {
         return aqFactory.$(xml, parent);
     }
-    protected AQuery $(int resource, AQuery parent) {
+    public AQuery $(int resource, AQuery parent) {
         return aqFactory.$(resource, parent);
     }
-    protected AQuery $(int resource, ViewGroup parent) {
+    public AQuery $(int resource, ViewGroup parent) {
         return aqFactory.$(resource, parent);
     }
 
@@ -122,51 +141,44 @@ import android.view.ViewGroup;
 import java.util.List;
 
 public class MainFragment extends Fragment {
-    private $FConstructors aqFactory = new $FConstructors(this);
+    private final $FConstructors aqFactory = new $FConstructors(this);
 
-    protected static class $ extends $FUtils {
+    public static class $ extends $FUtils {
         public $(Fragment ctx) {
             super(ctx);
         }
     }
 
-    @Override
-    public void onActivityCreated(Bundle savedInstanceState) {
-        super.onActivityCreated(savedInstanceState);
-        aqFactory.initActivity();
-        $.initActivity();
-    }
+    public final $ $ = new $(this); // The object containing all useful functions
 
-    protected $ $ = new $(this); // The object containing all useful functions
-
-    protected AQuery $() {
+    public AQuery $() {
         return aqFactory.$();
     }
-    protected AQuery $(AQuery q) {
+    public AQuery $(AQuery q) {
         return q;
     }
-    protected AQuery $(String selector) {
+    public AQuery $(String selector) {
         return aqFactory.$(selector);
     }
-    protected AQuery $(Runnable r) {
+    public AQuery $(Runnable r) {
         return aqFactory.$(r);
     }
-    protected AQuery $(View element) {
+    public AQuery $(View element) {
         return aqFactory.$(element);
     }
-    protected AQuery $(List<View> views) {
+    public AQuery $(List<View> views) {
         return aqFactory.$(views);
     }
-    protected AQuery $(String xml, AQuery parent) {
+    public AQuery $(String xml, AQuery parent) {
         return aqFactory.$(xml, parent);
     }
-    protected AQuery $(String xml, View parent) {
+    public AQuery $(String xml, View parent) {
         return aqFactory.$(xml, parent);
     }
-    protected AQuery $(int resource, AQuery parent) {
+    public AQuery $(int resource, AQuery parent) {
         return aqFactory.$(resource, parent);
     }
-    protected AQuery $(int resource, ViewGroup parent) {
+    public AQuery $(int resource, ViewGroup parent) {
         return aqFactory.$(resource, parent);
     }
 	
@@ -179,6 +191,8 @@ public class MainFragment extends Fragment {
     @Override
     public void onActivityCreated(Bundle savedInstanceState) {
         super.onActivityCreated(savedInstanceState);
+        aqFactory.initActivity();
+        $.initActivity();
         // Start using aQuery here
     }
 }
